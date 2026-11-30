@@ -983,10 +983,9 @@ void enemy() {
 }
 
 public void cameraUpdate(int pot1) {
-  if (lookMode == 8) {
-    int diffX = int(map(float(pot1), 14, 1010, width/2, -width/2));
-    //println(diffX);
-    int diffY = mouseY - width/2; /* The width of the screen is more, this is used in order to have the same speed between axis */
+  int diffX = int(map(float(pot1), 14, 1010, width/2, -width/2));
+  //println(diffX);
+  int diffY = mouseY - width/2; /* The width of the screen is more, this is used in order to have the same speed between axis */
 
   /* Camera rotation in X */
   if (abs(diffX) > centerBox) { /* If you are outside the box */
@@ -1007,18 +1006,19 @@ public void cameraUpdate(int pot1) {
     rotateX = newXComp + x;
     rotateZ = -newZComp + z;
 
-      /*println("rotateX:    " + rotateX);
-       println("rotateZ:    " + rotateZ);*/
-      //println("X: " +x);
-      //println("Z: " +z);
-    }
+    /*println("rotateX:    " + rotateX);
+     println("rotateZ:    " + rotateZ);*/
+    //println("X: " +x);
+    //println("Z: " +z);
+  }
 
 
-    if (abs(diffY) > centerBox)
-      rotateY += diffY/(sensitivity/1.5);
+  if (abs(diffY) > centerBox)
+    rotateY += diffY/(sensitivity/1.5);
 
   /* Weapon */
 }
+
 
 public void locationUpdate(int pot2) {
   float mod = abs(pot2-511)/50;
@@ -1026,31 +1026,30 @@ public void locationUpdate(int pot2) {
   /*******************************************/
   /****************** Movement ***************/
   /*******************************************/
-  if (moveMode == 2) {
-    if (moveUP) { // less than 500
-      z += zComp/movementSpeed*mod;
-      rotateZ+= zComp/movementSpeed*mod;
-      x += xComp/movementSpeed*mod;
-      rotateX+= xComp/movementSpeed*mod;
-    }
-    if (moveDOWN) { // more than 600
-      z -= zComp/movementSpeed*mod;
-      rotateZ-= zComp/movementSpeed*mod;
-      x -= xComp/movementSpeed*mod;
-      rotateX-= xComp/movementSpeed*mod;
-    }
-    if (moveRIGHT) {
-      z += xComp/movementSpeed;
-      rotateZ+= xComp/movementSpeed;
-      x -= zComp/movementSpeed;
-      rotateX-= zComp/movementSpeed;
-    }
-    if (moveLEFT) {
-      z -= xComp/movementSpeed;
-      rotateZ-= xComp/movementSpeed;
-      x += zComp/movementSpeed;
-      rotateX+= zComp/movementSpeed;
-    }
+  if (moveUP) { // less than 500
+    z += zComp/movementSpeed*mod;
+    rotateZ+= zComp/movementSpeed*mod;
+    x += xComp/movementSpeed*mod;
+    rotateX+= xComp/movementSpeed*mod;
+  }
+  if (moveDOWN) { // more than 600
+    z -= zComp/movementSpeed*mod;
+    rotateZ-= zComp/movementSpeed*mod;
+    x -= xComp/movementSpeed*mod;
+    rotateX-= xComp/movementSpeed*mod;
+  }
+  if (moveRIGHT) {
+    z += xComp/movementSpeed;
+    rotateZ+= xComp/movementSpeed;
+    x -= zComp/movementSpeed;
+    rotateX-= zComp/movementSpeed;
+  }
+  if (moveLEFT) {
+    z -= xComp/movementSpeed;
+    rotateZ-= xComp/movementSpeed;
+    x += zComp/movementSpeed;
+    rotateX+= zComp/movementSpeed;
+  }
 
   //New method also uses keyPressed() and keyReleased()
   // Scroll Down!
